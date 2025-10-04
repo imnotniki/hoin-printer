@@ -1,4 +1,4 @@
-# escpos-cli
+# hoin-printer
 
 A simple **command-line tool** written in Rust to print text receipts and control ESC/POS-compatible USB printers.  
 This project is useful for thermal receipt printers (Epson, Star, Bixolon, etc.) that support the ESC/POS command set.
@@ -7,7 +7,30 @@ This project is useful for thermal receipt printers (Epson, Star, Bixolon, etc.)
 
 ## Features
 
-Print text with formatting options
+
+#### Run as server
+You can now run hoin-printer as server to print using webrequests.
+Start the server:
+```bash
+./hoin-printer --serve "0.0.0.0:26000"
+```
+
+Or with custom printer settings:
+```bash
+./hoin-printer --serve "0.0.0.0:26000" --vid "0456" --pid "0808"
+```
+
+Send a print job via HTTP:
+```bash
+curl -X POST http://0.0.0.0:26000/print \
+  -H "Content-Type: application/json" \
+  -d '{
+    "text": "Hello world",
+    "align": "left",
+    "font": "a",
+    "width": 1
+  }'
+```
 
 #### CLI Options
 
@@ -53,8 +76,8 @@ lsusb -vvv -d 0456:0808 | grep bEndpointAddress
 Clone the repository and build:
 
 ```bash
-git clone https://github.com/imnotniki/escpos-cli.git
-cd escpos-cli
+git clone https://github.com/imnotniki/hoin-printer.git
+cd hoin-printer
 cargo build --release
 ```
 
